@@ -2266,28 +2266,6 @@ if uploaded_file:
                     ]
                     st.dataframe(post_stance_df[display_cols].head(50), use_container_width=True)
 
-                if 'Topik' in post_stance_df.columns:
-                    st.subheader("📊 Distribusi Stance per Topik")
-
-                    topic_stance_dist = post_stance_df.groupby(['Topik', 'post_stance']).size().reset_index(name='count')
-                    topic_stance_dist = topic_stance_dist[topic_stance_dist['Topik'] != -1]
-
-                    if not topic_stance_dist.empty:
-                        fig = px.bar(
-                            topic_stance_dist,
-                            x='Topik',
-                            y='count',
-                            color='post_stance',
-                            title='Distribusi Stance per Topik (berdasarkan Postingan)',
-                            barmode='group',
-                            color_discrete_map={
-                                'POSITIVE': '#4ECDC4',
-                                'NEGATIVE': '#FF6B6B',
-                                'NEUTRAL': '#45B7D1'
-                            }
-                        )
-                        st.plotly_chart(fig, use_container_width=True)
-
                 if 'period_3m' in post_stance_df.columns:
                     st.subheader("📈 Evolusi Stance per Periode 3 Bulan")
 
@@ -2398,29 +2376,6 @@ if uploaded_file:
                     display_cols = ['conversation_id_str', 'Topik', 'period_3m', 'post_stance',
                                   'stance_confidence', 'num_comments']
                     st.dataframe(post_stance_df[display_cols].head(50), use_container_width=True)
-
-                # Statistik stance per topik
-                if 'Topik' in post_stance_df.columns:
-                    st.subheader("📊 Distribusi Stance per Topik")
-
-                    topic_stance_dist = post_stance_df.groupby(['Topik', 'post_stance']).size().reset_index(name='count')
-                    topic_stance_dist = topic_stance_dist[topic_stance_dist['Topik'] != -1]  # Exclude outlier topics
-
-                    if not topic_stance_dist.empty:
-                        fig = px.bar(
-                            topic_stance_dist,
-                            x='Topik',
-                            y='count',
-                            color='post_stance',
-                            title='Distribusi Stance per Topik (berdasarkan Postingan)',
-                            barmode='group',
-                            color_discrete_map={
-                                'POSITIVE': '#4ECDC4',
-                                'NEGATIVE': '#FF6B6B',
-                                'NEUTRAL': '#45B7D1'
-                            }
-                        )
-                        st.plotly_chart(fig, use_container_width=True)
 
                 # Statistik stance per periode 3 bulan
                 if 'period_3m' in post_stance_df.columns:
